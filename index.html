@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fa">
+  <title>AAU Student Portal - HCI Prototypes</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: #14263d;
+      background: #f3f6fa;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 20px;
+    }
+
+    main { max-width: 900px; margin: 0 auto; }
+    .eyebrow { color: #2c6bb3; font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 10px 0; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.1; }
+    .intro { max-width: 620px; color: #5b6b80; font-size: 1.1rem; line-height: 1.65; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 18px;
+      margin-top: 32px;
+    }
+
+    article {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 24px;
+      border: 1px solid #d5dde8;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgb(20 38 61 / 5%);
+    }
+
+    .number { color: #2c6bb3; font-size: .9rem; font-weight: 700; }
+    h2 { margin: 10px 0; font-size: 1.35rem; }
+    article p { flex: 1; margin: 0 0 22px; color: #5b6b80; line-height: 1.6; }
+    a {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border-radius: 10px;
+      background: #2c6bb3;
+      color: #fff;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    a:hover { background: #20558f; }
+    a:focus-visible { outline: 3px solid #14263d; outline-offset: 3px; }
+    footer { margin-top: 36px; color: #5b6b80; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Human-Computer Interaction · Course Project</p>
+    <h1>AAU Student Portal</h1>
+    <p class="intro">Explore two interactive redesign concepts for common student portal tasks. Both prototypes are designed for mobile screens and can also be opened on a desktop browser.</p>
+
+    <section class="cards" aria-label="Available prototypes">
+      <article>
+        <span class="number">PROTOTYPE A</span>
+        <h2>Task Home + Search</h2>
+        <p>A home screen with quick actions, recent items, and keyword search to help students find portal tasks.</p>
+        <a href="aau-prototype-a%20%283%29.html">Open Prototype A</a>
+      </article>
+      <article>
+        <span class="number">PROTOTYPE B</span>
+        <h2>Goal-Based Tabs + Guided Payment</h2>
+        <p>A tab-based portal organized by student goals, including a guided three-step tuition payment flow.</p>
+        <a href="aau-prototype-b%20%283%29.html">Open Prototype B</a>
+      </article>
+    </section>
+
+    <footer>These are interactive course prototypes. Any displayed account or balance details are sample data.</footer>
+  </main>
+</body>
+</html>

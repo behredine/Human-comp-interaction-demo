@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AAU Portal Prototype B: Goal-Based Tabs + Guided Payment</title>
+<meta name="claude:search" content="Clickable mobile prototype of a redesigned university student portal with a bottom tab bar grouped by goal (Home, Money, Courses, Services, Me) and a three-step guided tuition payment flow. Built for a usability experiment; it logs elapsed time and taps when a target screen is reached. Blue and white.">
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#14263d;--mut:#5b6b80;--pri:#2c6bb3;--ok:#e3f4e6;--okt:#17622b;--bd:#d5dde8;--red:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1824;--card:#182536;--ink:#e8eef6;--mut:#9fb0c4;--pri:#6aa8ee;--ok:#173a22;--okt:#8fe0a5;--bd:#2b3b50;--red:#ff8a80;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+#app{max-width:430px;margin:0 auto;padding:16px 16px 110px}
+h1{font-size:20px;margin:4px 0 12px}
+.row{display:block;width:100%;min-height:56px;padding:12px 14px;border-radius:10px;margin-bottom:8px;background:var(--card);border:1px solid var(--bd);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.row small{display:block;color:var(--mut)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{max-width:430px;margin:0 auto;display:flex}
+nav button{flex:1;min-height:60px;background:none;border:0;color:var(--mut);font:inherit;font-size:13px;cursor:pointer}
+nav button b{display:block;font-size:20px}nav button[aria-current=page]{color:var(--pri);font-weight:700;box-shadow:inset 0 3px var(--pri)}
+button:focus-visible,input:focus{outline:3px solid var(--pri)}
+.btn{min-height:50px;width:100%;border:0;border-radius:12px;background:var(--pri);color:#fff;font-weight:600;font-size:16px;font-family:inherit;cursor:pointer;margin-top:10px}
+.btn.sec{background:none;color:var(--pri);border:2px solid var(--pri)}.btn.red{background:none;color:var(--red);border:2px solid var(--red)}
+.ok{background:var(--ok);color:var(--okt);padding:12px 14px;border-radius:10px;margin:12px 0;font-weight:600}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}.mut{color:var(--mut);font-size:14px}
+input{width:100%;font:inherit;padding:14px;border:2px solid var(--bd);border-radius:12px;background:var(--card);color:var(--ink)}
+.steps{display:flex;gap:6px;margin-bottom:10px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--bd)}.steps i.on{background:var(--pri)}
+.fac{margin-top:24px;text-align:center;font-size:13px}.fac button{background:none;border:0;color:var(--pri);text-decoration:underline;font:inherit;cursor:pointer}
+.back{min-height:44px;border:0;background:none;color:var(--pri);font:inherit;font-weight:600;cursor:pointer;padding:0;margin-bottom:6px}
+</style></head><body><div id="app"></div>
+<nav><div id="nav"></div></nav>
+<script>
+var TABS=[["home","Home","🏠"],["money","Money","💳"],["courses","Courses","📚"],["services","Services","🛎"],["me","Me","👤"]];
+var MENU={money:[["wizard","Pay tuition","3 guided steps"],["tuition","Tuition and balance",""],["bank","Bank account details",""],["receipt","Upload bank receipt",""],["cost","Cost sharing form",""]],
+courses:[["reg","Course registration",""],["adddrop","Add/drop",""],["sched","My schedule",""],["grade","Grade report",""],["checklist","Course checklist",""]],
+services:[["dorm","Dormitory",""],["clinic","Clinic",""],["catering","Catering",""],["disab","Disability service request",""],["req","Re-exam, makeup, withdrawal, clearance",""]],
+me:[["profile","My profile",""],["guide","User guide",""],["pw","Change password",""]]};
+var TARGET={receipt:1,bank:1,cost:1},NAMES={};
+Object.keys(MENU).forEach(function(k){MENU[k].forEach(function(i){NAMES[i[0]]=i[1]})});
+var tab="home",view=null,step=1,t0=Date.now(),taps=0,app=document.getElementById("app");
+document.addEventListener("click",function(){taps++},true);
+function nav(){document.getElementById("nav").innerHTML=TABS.map(function(t){return'<button data-tab="'+t[0]+'"'+(t[0]==tab?' aria-current="page"':"")+'><b>'+t[2]+'</b>'+t[1]+'</button>'}).join("")}
+function reached(id){return TARGET[id]?'<div class="ok" role="status">✔ '+NAMES[id]+' reached in '+Math.round((Date.now()-t0)/1000)+' s, '+taps+' taps</div>':""}
+function panel(id){if(id=="bank")return'<div class="panel"><p class="mut">Pay into this account</p><p><b>Account name:</b> AAU Student Fees<br><b>Account no.:</b> 1000 0000 0000 (sample)</p></div>';
+if(id=="receipt")return'<div class="panel"><p>Select the photo or PDF of your bank slip.</p><input type="file" aria-label="Bank receipt file"><button class="btn">Submit receipt</button></div>';
+if(id=="cost")return'<div class="panel"><input placeholder="Guardian full name" aria-label="Guardian name"><button class="btn">Save form</button></div>';
+if(id=="tuition")return'<div class="panel"><p><b>Balance due:</b> 0 ETB (sample)</p></div>';
+return'<div class="panel mut">Sample screen for this prototype.</div>'}
+function render(){nav();var h="";
+if(view=="wizard"){var s=step;h='<button class="back" data-go="money">← Money</button><h1>Pay tuition</h1><div class="steps">'+[1,2,3].map(function(n){return'<i class="'+(n<=s?"on":"")+'"></i>'}).join("")+'</div><p class="mut">Step '+s+' of 3: '+["Check what you owe","Pay at the bank","Upload your receipt"][s-1]+'</p>'+panel(["tuition","bank","receipt"][s-1])+(s==2?reached("bank"):"")+(s==3?reached("receipt"):"")+(s<3?'<button class="btn" data-step="1">Next</button>':"")+(s>1?'<button class="btn sec" data-step="-1">Back</button>':"");}
+else if(view=="logout"){h='<h1>Log out?</h1><div class="panel"><p>You will need to sign in again.</p><button class="btn red" data-go="home">Log out</button><button class="btn sec" data-go="me">Stay signed in</button></div>'}
+else if(view){h='<button class="back" data-go="'+tab+'">← '+TABS.filter(function(t){return t[0]==tab})[0][1]+'</button><h1>'+NAMES[view]+'</h1>'+reached(view)+panel(view)}
+else if(tab=="home"){h='<h1>AAU Student Portal</h1><button class="row" data-tab="money"><b>Money</b><small>Pay tuition, bank account, receipt</small></button><button class="row" data-tab="courses"><b>Courses</b><small>Register, schedule, grades</small></button><button class="row" data-tab="services"><b>Services</b><small>Dorm, clinic, catering</small></button><p class="fac"><button id="rs">Restart timer</button></p>'}
+else{h='<h1>'+TABS.filter(function(t){return t[0]==tab})[0][1]+'</h1>'+MENU[tab].map(function(i){return'<button class="row" data-view="'+i[0]+'">'+i[1]+(i[2]?'<small>'+i[2]+'</small>':"")+'</button>'}).join("")+(tab=="me"?'<hr style="margin:24px 0;border:0;border-top:1px solid var(--bd)"><button class="btn red" data-view="logout">Log out</button>':"")}
+app.innerHTML=h;var r=document.getElementById("rs");if(r)r.onclick=function(){t0=Date.now();taps=0}}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-tab],[data-view],[data-go],[data-step]");if(!b)return;var d=b.dataset;
+if(d.tab){tab=d.tab;view=null}else if(d.view){view=d.view;step=1}else if(d.go){tab=d.go=="home"?"home":d.go;view=null}else if(d.step){step+=+d.step}render()});
+render();
+</script></body></html>

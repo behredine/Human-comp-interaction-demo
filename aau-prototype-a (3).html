@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AAU Portal Prototype A: Task Home + Search</title>
+<meta name="claude:search" content="Clickable mobile prototype of a redesigned university student portal home screen with large quick-action cards, a search box that understands synonyms, and a recent list. Built for a usability experiment; it logs elapsed time and taps when a target screen is reached. Blue and white, rounded cards.">
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#14263d;--mut:#5b6b80;--pri:#2c6bb3;--ok:#e3f4e6;--okt:#17622b;--bd:#d5dde8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1824;--card:#182536;--ink:#e8eef6;--mut:#9fb0c4;--pri:#6aa8ee;--ok:#173a22;--okt:#8fe0a5;--bd:#2b3b50;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+#app{max-width:430px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 12px}h2{font-size:15px;color:var(--mut);margin:20px 0 8px;font-weight:600}
+input{width:100%;font:inherit;padding:14px;border:2px solid var(--bd);border-radius:12px;background:var(--card);color:var(--ink)}
+input:focus{outline:3px solid var(--pri);border-color:var(--pri)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card,.row,.chip{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);cursor:pointer;text-align:left}
+.card{min-height:92px;padding:14px;border-radius:14px;display:flex;flex-direction:column;gap:6px;font-weight:600}
+.card span{font-size:26px}
+.row{display:block;width:100%;min-height:52px;padding:12px 14px;border-radius:10px;margin-bottom:6px}
+.chip{min-height:44px;padding:10px 14px;border-radius:22px;margin:0 6px 6px 0}
+button:focus-visible{outline:3px solid var(--pri)}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.back{min-height:48px;min-width:48px;border:0;background:var(--pri);color:#fff;border-radius:12px;font-size:20px;cursor:pointer}
+.ok{background:var(--ok);color:var(--okt);padding:12px 14px;border-radius:10px;margin:12px 0;font-weight:600}
+.btn{min-height:50px;width:100%;border:0;border-radius:12px;background:var(--pri);color:#fff;font-weight:600;font-size:16px;font-family:inherit;cursor:pointer;margin-top:10px}
+.mut{color:var(--mut);font-size:14px}.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.fac{margin-top:28px;font-size:13px;color:var(--mut);text-align:center}.fac button{background:none;border:0;color:var(--pri);text-decoration:underline;font:inherit;cursor:pointer}
+</style></head><body><div id="app"></div>
+<script>
+var T=[["receipt","Upload bank receipt","🧾","slip payment pay upload receipt bank"],["bank","Bank account","🏦","bank account number deposit pay"],["cost","Cost sharing form","📝","cost sharing form"],["grade","Grade report","📄","grade result marks"],["sched","My schedule","🗓","schedule timetable class"],["dorm","Dorm placement","🛏","dorm dormitory room"]];
+var X=[["tuition","Tuition fee","","tuition fee balance"],["adddrop","Course add/drop","","add drop course"],["clear","Clearance request","","clearance"],["pw","Change password","","password"],["logout","Log out","","logout sign out"]];
+var ALL=T.concat(X),TARGET={receipt:1,bank:1,cost:1},t0=Date.now(),taps=0,app=document.getElementById("app");
+document.addEventListener("click",function(){taps++},true);
+function home(){app.innerHTML='<h1>AAU Student Portal</h1><input id="q" type="search" placeholder="Search, e.g. receipt, grade, dorm" aria-label="Search the portal"><div id="res"></div><div id="main"><h2>Quick actions</h2><div class="grid">'+T.map(function(i){return'<button class="card" data-id="'+i[0]+'"><span>'+i[2]+'</span>'+i[1]+'</button>'}).join("")+'</div><h2>Recent</h2><button class="chip" data-id="tuition">Tuition fee</button><button class="chip" data-id="adddrop">Course add/drop</button></div><p class="fac"><button id="rs">Restart timer</button></p>';
+document.getElementById("rs").onclick=function(){t0=Date.now();taps=0;home()};
+var q=document.getElementById("q");q.oninput=function(){var v=q.value.trim().toLowerCase(),r=document.getElementById("res"),m=document.getElementById("main");if(!v){r.innerHTML="";m.hidden=false;return}m.hidden=true;var h=ALL.filter(function(i){return(i[1]+" "+i[3]).toLowerCase().indexOf(v)>-1});r.innerHTML=h.length?h.map(function(i){return'<button class="row" data-id="'+i[0]+'">'+i[1]+'</button>'}).join(""):'<p class="mut">No match. Try another word, such as "bank" or "grade".</p>'};}
+function detail(id){var i=ALL.filter(function(a){return a[0]==id})[0],b="";
+if(id=="receipt")b='<div class="panel"><p>Select the photo or PDF of your bank slip.</p><input type="file" aria-label="Bank receipt file"><button class="btn">Submit receipt</button></div>';
+else if(id=="bank")b='<div class="panel"><p class="mut">Pay into this account</p><p><b>Account name:</b> AAU Student Fees<br><b>Account no.:</b> 1000 0000 0000 (sample)</p></div>';
+else if(id=="cost")b='<div class="panel"><p>Fill in your cost sharing details.</p><input placeholder="Guardian full name" aria-label="Guardian name"><button class="btn">Save form</button></div>';
+else b='<div class="panel mut">Sample screen for this prototype.</div>';
+var ok=TARGET[id]?'<div class="ok" role="status">✔ Target reached in '+Math.round((Date.now()-t0)/1000)+' s, '+taps+' taps</div>':"";
+app.innerHTML='<div class="bar"><button class="back" aria-label="Back to home" id="bk">←</button><h1 style="margin:0">'+i[1]+'</h1></div>'+ok+b;document.getElementById("bk").onclick=home}
+app.addEventListener("click",function(e){var b=e.target.closest("[data-id]");if(b)detail(b.dataset.id)});
+home();
+</script></body></html>
